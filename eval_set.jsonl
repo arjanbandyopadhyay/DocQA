@@ -1,0 +1,9 @@
+{"question": "How long do I have to request a refund?", "expected_source": "refunds.md", "keywords": ["30 days"]}
+{"question": "Can I get my money back for an activated software license?", "expected_source": "refunds.md", "keywords": ["final"]}
+{"question": "How quickly are refunds processed?", "expected_source": "refunds.md", "keywords": ["5 to 7 business days"]}
+{"question": "What encryption is used for data at rest?", "expected_source": "security.md", "keywords": ["AES-256"]}
+{"question": "How soon are customers notified after a breach?", "expected_source": "security.md", "keywords": ["72 hours"]}
+{"question": "How often are encryption keys rotated?", "expected_source": "security.md", "keywords": ["90 days"]}
+{"question": "How long does the onboarding buddy program last?", "expected_source": "onboarding.txt", "keywords": ["60 days"]}
+{"question": "How much paid time off can be carried over?", "expected_source": "onboarding.txt", "keywords": ["10"]}
+{"question": "What is the CEO's favorite color?", "expected_source": "NONE", "keywords": []}

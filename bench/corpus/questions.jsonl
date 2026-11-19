@@ -1,0 +1,85 @@
+{"question": "How long does Helios keep its audit logs?", "expected_source": "helios.md", "keywords": ["195"]}
+{"question": "What is the per-minute request cap for a Helios API key?", "expected_source": "helios.md", "keywords": ["346"]}
+{"question": "How fast does Helios support reply to urgent tickets?", "expected_source": "helios.md", "keywords": ["20"]}
+{"question": "What does one seat on the Helios team plan cost monthly?", "expected_source": "helios.md", "keywords": ["72"]}
+{"question": "What availability does Helios guarantee?", "expected_source": "helios.md", "keywords": ["99"]}
+{"question": "How long does Orion keep its audit logs?", "expected_source": "orion.md", "keywords": ["372"]}
+{"question": "What is the per-minute request cap for a Orion API key?", "expected_source": "orion.md", "keywords": ["391"]}
+{"question": "How fast does Orion support reply to urgent tickets?", "expected_source": "orion.md", "keywords": ["27"]}
+{"question": "What does one seat on the Orion team plan cost monthly?", "expected_source": "orion.md", "keywords": ["96"]}
+{"question": "What availability does Orion guarantee?", "expected_source": "orion.md", "keywords": ["96"]}
+{"question": "How long does Vega keep its audit logs?", "expected_source": "vega.md", "keywords": ["83"]}
+{"question": "What is the per-minute request cap for a Vega API key?", "expected_source": "vega.md", "keywords": ["649"]}
+{"question": "How fast does Vega support reply to urgent tickets?", "expected_source": "vega.md", "keywords": ["32"]}
+{"question": "What does one seat on the Vega team plan cost monthly?", "expected_source": "vega.md", "keywords": ["27"]}
+{"question": "What availability does Vega guarantee?", "expected_source": "vega.md", "keywords": ["96"]}
+{"question": "How long does Atlas keep its audit logs?", "expected_source": "atlas.md", "keywords": ["162"]}
+{"question": "What is the per-minute request cap for a Atlas API key?", "expected_source": "atlas.md", "keywords": ["590"]}
+{"question": "How fast does Atlas support reply to urgent tickets?", "expected_source": "atlas.md", "keywords": ["27"]}
+{"question": "What does one seat on the Atlas team plan cost monthly?", "expected_source": "atlas.md", "keywords": ["79"]}
+{"question": "What availability does Atlas guarantee?", "expected_source": "atlas.md", "keywords": ["97"]}
+{"question": "How long does Nimbus keep its audit logs?", "expected_source": "nimbus.md", "keywords": ["255"]}
+{"question": "What is the per-minute request cap for a Nimbus API key?", "expected_source": "nimbus.md", "keywords": ["354"]}
+{"question": "How fast does Nimbus support reply to urgent tickets?", "expected_source": "nimbus.md", "keywords": ["34"]}
+{"question": "What does one seat on the Nimbus team plan cost monthly?", "expected_source": "nimbus.md", "keywords": ["94"]}
+{"question": "What availability does Nimbus guarantee?", "expected_source": "nimbus.md", "keywords": ["98"]}
+{"question": "How long does Quartz keep its audit logs?", "expected_source": "quartz.md", "keywords": ["255"]}
+{"question": "What is the per-minute request cap for a Quartz API key?", "expected_source": "quartz.md", "keywords": ["376"]}
+{"question": "How fast does Quartz support reply to urgent tickets?", "expected_source": "quartz.md", "keywords": ["6"]}
+{"question": "What does one seat on the Quartz team plan cost monthly?", "expected_source": "quartz.md", "keywords": ["43"]}
+{"question": "What availability does Quartz guarantee?", "expected_source": "quartz.md", "keywords": ["98"]}
+{"question": "How long does Ember keep its audit logs?", "expected_source": "ember.md", "keywords": ["258"]}
+{"question": "What is the per-minute request cap for a Ember API key?", "expected_source": "ember.md", "keywords": ["114"]}
+{"question": "How fast does Ember support reply to urgent tickets?", "expected_source": "ember.md", "keywords": ["19"]}
+{"question": "What does one seat on the Ember team plan cost monthly?", "expected_source": "ember.md", "keywords": ["69"]}
+{"question": "What availability does Ember guarantee?", "expected_source": "ember.md", "keywords": ["97"]}
+{"question": "How long does Lumen keep its audit logs?", "expected_source": "lumen.md", "keywords": ["52"]}
+{"question": "What is the per-minute request cap for a Lumen API key?", "expected_source": "lumen.md", "keywords": ["752"]}
+{"question": "How fast does Lumen support reply to urgent tickets?", "expected_source": "lumen.md", "keywords": ["44"]}
+{"question": "What does one seat on the Lumen team plan cost monthly?", "expected_source": "lumen.md", "keywords": ["70"]}
+{"question": "What availability does Lumen guarantee?", "expected_source": "lumen.md", "keywords": ["98"]}
+{"question": "How long does Tidal keep its audit logs?", "expected_source": "tidal.md", "keywords": ["73"]}
+{"question": "What is the per-minute request cap for a Tidal API key?", "expected_source": "tidal.md", "keywords": ["468"]}
+{"question": "How fast does Tidal support reply to urgent tickets?", "expected_source": "tidal.md", "keywords": ["21"]}
+{"question": "What does one seat on the Tidal team plan cost monthly?", "expected_source": "tidal.md", "keywords": ["46"]}
+{"question": "What availability does Tidal guarantee?", "expected_source": "tidal.md", "keywords": ["96"]}
+{"question": "How long does Cobalt keep its audit logs?", "expected_source": "cobalt.md", "keywords": ["359"]}
+{"question": "What is the per-minute request cap for a Cobalt API key?", "expected_source": "cobalt.md", "keywords": ["771"]}
+{"question": "How fast does Cobalt support reply to urgent tickets?", "expected_source": "cobalt.md", "keywords": ["29"]}
+{"question": "What does one seat on the Cobalt team plan cost monthly?", "expected_source": "cobalt.md", "keywords": ["11"]}
+{"question": "What availability does Cobalt guarantee?", "expected_source": "cobalt.md", "keywords": ["95"]}
+{"question": "How long does Zephyr keep its audit logs?", "expected_source": "zephyr.md", "keywords": ["300"]}
+{"question": "What is the per-minute request cap for a Zephyr API key?", "expected_source": "zephyr.md", "keywords": ["228"]}
+{"question": "How fast does Zephyr support reply to urgent tickets?", "expected_source": "zephyr.md", "keywords": ["26"]}
+{"question": "What does one seat on the Zephyr team plan cost monthly?", "expected_source": "zephyr.md", "keywords": ["12"]}
+{"question": "What availability does Zephyr guarantee?", "expected_source": "zephyr.md", "keywords": ["97"]}
+{"question": "How long does Marlin keep its audit logs?", "expected_source": "marlin.md", "keywords": ["268"]}
+{"question": "What is the per-minute request cap for a Marlin API key?", "expected_source": "marlin.md", "keywords": ["124"]}
+{"question": "How fast does Marlin support reply to urgent tickets?", "expected_source": "marlin.md", "keywords": ["43"]}
+{"question": "What does one seat on the Marlin team plan cost monthly?", "expected_source": "marlin.md", "keywords": ["24"]}
+{"question": "What availability does Marlin guarantee?", "expected_source": "marlin.md", "keywords": ["98"]}
+{"question": "How long does Sable keep its audit logs?", "expected_source": "sable.md", "keywords": ["215"]}
+{"question": "What is the per-minute request cap for a Sable API key?", "expected_source": "sable.md", "keywords": ["357"]}
+{"question": "How fast does Sable support reply to urgent tickets?", "expected_source": "sable.md", "keywords": ["34"]}
+{"question": "What does one seat on the Sable team plan cost monthly?", "expected_source": "sable.md", "keywords": ["42"]}
+{"question": "What availability does Sable guarantee?", "expected_source": "sable.md", "keywords": ["97"]}
+{"question": "How long does Pylon keep its audit logs?", "expected_source": "pylon.md", "keywords": ["197"]}
+{"question": "What is the per-minute request cap for a Pylon API key?", "expected_source": "pylon.md", "keywords": ["482"]}
+{"question": "How fast does Pylon support reply to urgent tickets?", "expected_source": "pylon.md", "keywords": ["44"]}
+{"question": "What does one seat on the Pylon team plan cost monthly?", "expected_source": "pylon.md", "keywords": ["61"]}
+{"question": "What availability does Pylon guarantee?", "expected_source": "pylon.md", "keywords": ["99"]}
+{"question": "How long does Fjord keep its audit logs?", "expected_source": "fjord.md", "keywords": ["216"]}
+{"question": "What is the per-minute request cap for a Fjord API key?", "expected_source": "fjord.md", "keywords": ["891"]}
+{"question": "How fast does Fjord support reply to urgent tickets?", "expected_source": "fjord.md", "keywords": ["12"]}
+{"question": "What does one seat on the Fjord team plan cost monthly?", "expected_source": "fjord.md", "keywords": ["20"]}
+{"question": "What availability does Fjord guarantee?", "expected_source": "fjord.md", "keywords": ["98"]}
+{"question": "What availability does Kestrel guarantee?", "expected_source": "NONE", "keywords": []}
+{"question": "What does one seat on the Kestrel team plan cost monthly?", "expected_source": "NONE", "keywords": []}
+{"question": "What is the per-minute request cap for a Kestrel API key?", "expected_source": "NONE", "keywords": []}
+{"question": "What does one seat on the Kestrel team plan cost monthly?", "expected_source": "NONE", "keywords": []}
+{"question": "How long does Kestrel keep its audit logs?", "expected_source": "NONE", "keywords": []}
+{"question": "How fast does Kestrel support reply to urgent tickets?", "expected_source": "NONE", "keywords": []}
+{"question": "How fast does Kestrel support reply to urgent tickets?", "expected_source": "NONE", "keywords": []}
+{"question": "What availability does Kestrel guarantee?", "expected_source": "NONE", "keywords": []}
+{"question": "What is the per-minute request cap for a Kestrel API key?", "expected_source": "NONE", "keywords": []}
+{"question": "How long does Kestrel keep its audit logs?", "expected_source": "NONE", "keywords": []}

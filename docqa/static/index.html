@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>docqa</title>
+<style>
+:root{--bg:#fafaf8;--card:#fff;--fg:#1c1c1a;--mut:#6b6b66;--line:#e4e3de;--acc:#2f6fed;--ok:#1d8a4e;--warn:#c27a00;--bad:#c0392b}
+@media(prefers-color-scheme:dark){:root{--bg:#161615;--card:#1f1f1d;--fg:#ececE8;--mut:#9a9a94;--line:#33332f;--acc:#6b9bff;--ok:#4cc58a;--warn:#e0a537;--bad:#ef6b5c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif}
+main{max-width:900px;margin:0 auto;padding:20px 16px 64px}h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:26px 0 8px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}header h1{font-size:20px;margin:0}.sub{color:var(--mut);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px}
+.row{display:flex;gap:8px;align-items:center}input[type=text],input[type=password]{flex:1;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);font:inherit}
+button{padding:8px 13px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);font:inherit;cursor:pointer}button.p{background:var(--acc);border-color:var(--acc);color:#fff}button:disabled{opacity:.5}
+.q{font-weight:600;margin-bottom:6px}.ans{font-size:16px;white-space:pre-wrap}.cite{color:var(--acc);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.chip{font-size:12px;padding:2px 8px;border:1px solid var(--line);border-radius:99px;color:var(--mut)}
+.chip.ok{color:var(--ok)}.chip.warn{color:var(--warn)}.chip.bad{color:var(--bad)}
+.src{margin-top:10px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px}.src b{color:var(--fg)}.src .ev{color:var(--mut);margin-top:3px;font-style:italic}
+.bar{height:5px;background:var(--line);border-radius:3px;margin-top:5px}.bar i{display:block;height:5px;background:var(--acc);border-radius:3px}
+.trace{font-size:12px;color:var(--mut);margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}.trace table{width:100%;border-collapse:collapse}.trace td,.trace th{text-align:left;padding:1px 6px 1px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px}.kpi{padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.kpi div:first-child{font-size:11px;color:var(--mut);text-transform:uppercase}.kpi div:last-child{font-size:19px;font-weight:600}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:10px}svg{width:100%;height:64px;display:block}
+li{font-size:13px;color:var(--mut);margin:2px 0}ul{margin:6px 0 0;padding-left:18px}.hide{display:none}.x{color:var(--bad);cursor:pointer;margin-left:6px}
+label{font-size:13px;color:var(--mut)}
+</style></head><body><main>
+<header><div><h1>docqa</h1><div class="sub" id="cfg">document Q&amp;A</div></div>
+<div class="row"><span class="sub" id="who"></span><button id="out" class="hide">Sign out</button></div></header>
+
+<div id="login" class="card hide"><div class="sub" style="margin-bottom:8px">Paste your access token to open your private workspace.</div>
+<div class="row"><input type="password" id="tok" placeholder="dq_…"><button class="p" id="signin">Sign in</button></div><div id="lerr" class="sub" style="color:var(--bad)"></div></div>
+
+<div id="app" class="hide">
+<div class="card"><div class="row"><input id="q" type="text" placeholder="Ask about your documents… follow-ups like “and for Orion?” work" autofocus>
+<button class="p" id="go">Ask</button><button id="new" title="Start a new conversation">New</button></div>
+<div class="row" style="margin-top:8px"><label><input type="checkbox" id="tr"> show retrieval trace</label></div></div>
+<div id="chat"></div>
+
+<h2>My documents</h2>
+<div class="card"><div class="row"><input type="file" id="file" accept=".txt,.md,.markdown,.html,.htm,.pdf"><button id="up">Upload &amp; index</button><span id="upmsg" class="sub"></span></div>
+<ul id="docs"></ul><div class="sub" id="quota"></div></div>
+
+<h2>History &amp; feedback</h2><div class="card"><ul id="hist"></ul></div>
+
+<h2>My usage</h2><div class="grid" id="kpis"></div>
+<div class="charts"><div class="card"><small class="sub">Latency per query (ms)</small><svg id="c1"></svg></div>
+<div class="card"><small class="sub">Cost per query (USD)</small><svg id="c2"></svg></div>
+<div class="card"><small class="sub">Groundedness (0–1)</small><svg id="c3"></svg></div></div>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);let TOKEN=sessionStorage.getItem('tok')||'';let TURNS=[];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+class AuthErr extends Error{}
+async function api(path,opt={}){opt.headers=Object.assign({'X-Token':TOKEN},opt.headers||{});
+ const r=await fetch(path,opt);if(r.status===401)throw new AuthErr('unauthorized');
+ const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);return j}
+const chip=(t,c='')=>`<span class="chip ${c}">${esc(t)}</span>`;
+function showLogin(msg){$('app').classList.add('hide');$('out').classList.add('hide');$('login').classList.remove('hide');$('lerr').textContent=msg||''}
+async function boot(){if(!TOKEN&&location.hostname!=='localhost'&&location.hostname!=='127.0.0.1'){}
+ try{const me=await api('/api/me');$('who').textContent=me.name+(me.mode==='open'?' (open mode)':'');
+  $('login').classList.add('hide');$('app').classList.remove('hide');if(me.mode!=='open')$('out').classList.remove('hide');
+  $('quota').textContent=`storage ${me.uploads_mb} / ${me.quota_mb} MB`;refresh()}
+ catch(e){if(e instanceof AuthErr)showLogin(TOKEN?'That token was not accepted.':'');else showLogin(e.message)}}
+$('signin').onclick=()=>{TOKEN=$('tok').value.trim();sessionStorage.setItem('tok',TOKEN);boot()};
+$('out').onclick=()=>{TOKEN='';sessionStorage.removeItem('tok');TURNS=[];$('chat').innerHTML='';showLogin()};
+$('new').onclick=()=>{TURNS=[];$('chat').innerHTML=''};
+
+async function ask(){const q=$('q').value.trim();if(!q)return;$('go').disabled=true;$('go').textContent='…';
+ try{const r=await api('/api/ask',{method:'POST',body:JSON.stringify({question:q,history:TURNS.slice(-3)})});
+  TURNS.push({q,a:r.answer});render(q,r);$('q').value=''}
+ catch(e){if(e instanceof AuthErr)return showLogin('Session expired.');$('chat').insertAdjacentHTML('afterbegin',`<div class="card" style="color:var(--bad)">${esc(e.message)}</div>`)}
+ $('go').disabled=false;$('go').textContent='Ask';refresh()}
+function render(q,r){const L=r.latency_ms,C=r.cost,Q=r.quality,T=r.trace;
+ const ans=esc(r.answer).replace(/\[(\d+)\]/g,'<span class="cite">[$1]</span>');
+ const cites=r.citations.map(c=>`<div class="src"><b>[${c.rank}] ${esc(c.source.split('/').pop())}</b>${c.heading?' › '+esc(c.heading):''}
+  <span class="sub">· support ${(c.support*100).toFixed(0)}%</span><div class="bar"><i style="width:${Math.round(c.support*100)}%"></i></div><div class="ev">“${esc(c.evidence)}”</div></div>`).join('');
+ const unused=r.retrieved.filter(h=>!h.cited_rank).map(h=>esc(h.source.split('/').pop())+(h.heading?' › '+esc(h.heading):'')).join(' · ');
+ const ci=r.citation_info||{};const fl=Q.flags.map(f=>chip(f,'bad')).join('');
+ const rewritten=T.rewritten&&T.rewritten!==r.question?chip('searched as: '+T.rewritten,'warn'):'';
+ const trace=$('tr').checked?`<div class="trace"><b>Retrieval</b> ${T.retrieval} → rerank: ${T.reranker} → rewrite: ${T.rewriter} · ${T.candidates} candidates<br>variants: ${esc(T.variants.join(' | '))}
+  <table><tr><th>chunk</th><th>fused</th><th>vec</th><th>bm25</th><th>rerank</th></tr>${T.top_candidates.map(c=>`<tr><td>${esc(c.source.split('/').pop())} › ${esc(c.heading)}</td><td>${c.fused}</td><td>${c.vec}</td><td>${c.bm25}</td><td>${c.rerank??'–'}</td></tr>`).join('')}</table></div>`:'';
+ const el=document.createElement('div');el.className='card';
+ el.innerHTML=`<div class="q">${esc(q)}</div><div class="ans">${ans}</div>${cites||'<div class="sub" style="margin-top:8px">No supporting passages.</div>'}
+  ${unused?`<div class="sub" style="margin-top:6px">retrieved, not cited: ${unused}</div>`:''}
+  <div class="chips">${rewritten}${chip('total '+L.total+' ms')}${chip('rewrite '+L.rewrite+' · embed '+L.embed+' · search '+L.search+' · rerank '+L.rerank+' · generate '+L.generate+' · cite '+L.cite)}
+  ${chip(C.input_tokens+C.aux_input_tokens+' in / '+(C.output_tokens+C.aux_output_tokens)+' out tokens')}${chip('$'+C.usd)}
+  ${Q.groundedness!=null?chip('groundedness '+Q.groundedness,Q.groundedness>=.6?'ok':'warn'):chip('abstained','warn')}
+  ${ci.precision!=null?chip('model citation precision '+ci.precision,ci.precision>=.8?'ok':'warn'):''}${fl}</div>${trace}
+  <div class="chips fb"><button class="u">👍 helpful</button><button class="d">👎 not helpful</button></div>`;
+ $('chat').prepend(el);
+ for(const [cls,up] of [['u',true],['d',false]])el.querySelector('.fb .'+cls).onclick=async()=>{
+  const comment=up?null:(prompt('What was wrong? (optional)')||null);
+  await api('/api/feedback',{method:'POST',body:JSON.stringify({query_id:r.query_id,up,comment})});el.querySelector('.fb').innerHTML=chip('thanks for the feedback','ok');refresh()}}
+function bars(id,vals,fmt,max){const el=$(id);if(!vals.length){el.innerHTML='';return}
+ const m=max||Math.max(...vals,1e-9),w=300/vals.length;el.setAttribute('viewBox','0 0 300 64');
+ el.innerHTML=vals.map((v,i)=>{const h=Math.max(1,v/m*58);return `<rect x="${i*w+.5}" y="${62-h}" width="${Math.max(1,w-1.5)}" height="${h}" rx="1" fill="var(--acc)"><title>${fmt(v)}</title></rect>`}).join('')}
+async function refresh(){try{const [s,d,h]=await Promise.all([api('/api/stats'),api('/api/docs'),api('/api/history?limit=15')]);
+ const R=s.report,n=R.queries||0,c=s.config;$('cfg').textContent=`${c.retrieval} search · rerank ${c.reranker} · rewrite ${c.rewriter} · ${c.model} · top_k ${c.top_k}`;
+ const k=(a,b)=>`<div class="kpi"><div>${a}</div><div>${b}</div></div>`;
+ $('kpis').innerHTML=n?k('queries',n)+k('p50 latency',R.latency_ms.p50+' ms')+k('p95 latency',R.latency_ms.p95+' ms')+k('cost / query','$'+R.cost_usd.per_query)+k('total cost','$'+R.cost_usd.total)+k('groundedness',R.quality.avg_groundedness??'–')+k('citation precision',R.quality.avg_citation_precision??'–')+k('abstain rate',(R.quality.abstain_rate*100).toFixed(0)+'%')+k('👍 rate',R.quality.thumbs_up_rate==null?'–':(R.quality.thumbs_up_rate*100).toFixed(0)+'%'):k('queries',0);
+ bars('c1',s.recent.map(x=>x.total_ms),v=>v.toFixed(1)+' ms');bars('c2',s.recent.map(x=>x.cost_usd),v=>'$'+v);bars('c3',s.recent.map(x=>x.groundedness??0),v=>v,1);
+ $('docs').innerHTML=d.docs.map(x=>`<li>${esc(x.source.split('/').pop())} — ${x.chunks} chunks <span class="x" data-n="${esc(x.source.split('/').pop())}" title="delete">✕</span></li>`).join('')||'<li>No documents yet: upload one above.</li>';
+ document.querySelectorAll('.x').forEach(b=>b.onclick=async()=>{if(confirm('Delete '+b.dataset.n+'?')){await api('/api/docs?name='+encodeURIComponent(b.dataset.n),{method:'DELETE'});refresh()}});
+ $('hist').innerHTML=h.history.map(x=>`<li>${x.feedback>0?'👍':x.feedback<0?'👎':'·'} ${esc(x.question)}${x.feedback_comment?' <i>— “'+esc(x.feedback_comment)+'”</i>':''}</li>`).join('')||'<li>No questions yet.</li>'}catch(e){}}
+$('go').onclick=ask;$('q').onkeydown=e=>{if(e.key==='Enter')ask()};
+$('up').onclick=async()=>{const f=$('file').files[0];if(!f)return;$('upmsg').textContent='indexing…';
+ try{const r=await api('/api/upload?name='+encodeURIComponent(f.name),{method:'POST',body:f});$('upmsg').textContent=`+${r.chunks} chunks`+(r.failed.length?' (failed: '+r.failed[0]+')':'')}catch(e){$('upmsg').textContent=e.message}boot()};
+boot();
+</script></body></html>

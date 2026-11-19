@@ -1,0 +1,75 @@
+{"question": "After how many days does Helios purge its audit trail?", "expected_source": "helios.md", "keywords": ["195"]}
+{"question": "How many calls can a Helios key make each minute?", "expected_source": "helios.md", "keywords": ["346"]}
+{"question": "What is the turnaround for Helios's top-severity tickets, in hours?", "expected_source": "helios.md", "keywords": ["20"]}
+{"question": "What is the monthly fee per user on Helios's team tier?", "expected_source": "helios.md", "keywords": ["72"]}
+{"question": "What percentage of the time is Helios promised to be reachable?", "expected_source": "helios.md", "keywords": ["99"]}
+{"question": "After how many days does Orion purge its audit trail?", "expected_source": "orion.md", "keywords": ["372"]}
+{"question": "How many calls can a Orion key make each minute?", "expected_source": "orion.md", "keywords": ["391"]}
+{"question": "What is the turnaround for Orion's top-severity tickets, in hours?", "expected_source": "orion.md", "keywords": ["27"]}
+{"question": "What is the monthly fee per user on Orion's team tier?", "expected_source": "orion.md", "keywords": ["96"]}
+{"question": "What percentage of the time is Orion promised to be reachable?", "expected_source": "orion.md", "keywords": ["96"]}
+{"question": "After how many days does Vega purge its audit trail?", "expected_source": "vega.md", "keywords": ["83"]}
+{"question": "How many calls can a Vega key make each minute?", "expected_source": "vega.md", "keywords": ["649"]}
+{"question": "What is the turnaround for Vega's top-severity tickets, in hours?", "expected_source": "vega.md", "keywords": ["32"]}
+{"question": "What is the monthly fee per user on Vega's team tier?", "expected_source": "vega.md", "keywords": ["27"]}
+{"question": "What percentage of the time is Vega promised to be reachable?", "expected_source": "vega.md", "keywords": ["96"]}
+{"question": "After how many days does Atlas purge its audit trail?", "expected_source": "atlas.md", "keywords": ["162"]}
+{"question": "How many calls can a Atlas key make each minute?", "expected_source": "atlas.md", "keywords": ["590"]}
+{"question": "What is the turnaround for Atlas's top-severity tickets, in hours?", "expected_source": "atlas.md", "keywords": ["27"]}
+{"question": "What is the monthly fee per user on Atlas's team tier?", "expected_source": "atlas.md", "keywords": ["79"]}
+{"question": "What percentage of the time is Atlas promised to be reachable?", "expected_source": "atlas.md", "keywords": ["97"]}
+{"question": "After how many days does Nimbus purge its audit trail?", "expected_source": "nimbus.md", "keywords": ["255"]}
+{"question": "How many calls can a Nimbus key make each minute?", "expected_source": "nimbus.md", "keywords": ["354"]}
+{"question": "What is the turnaround for Nimbus's top-severity tickets, in hours?", "expected_source": "nimbus.md", "keywords": ["34"]}
+{"question": "What is the monthly fee per user on Nimbus's team tier?", "expected_source": "nimbus.md", "keywords": ["94"]}
+{"question": "What percentage of the time is Nimbus promised to be reachable?", "expected_source": "nimbus.md", "keywords": ["98"]}
+{"question": "After how many days does Quartz purge its audit trail?", "expected_source": "quartz.md", "keywords": ["255"]}
+{"question": "How many calls can a Quartz key make each minute?", "expected_source": "quartz.md", "keywords": ["376"]}
+{"question": "What is the turnaround for Quartz's top-severity tickets, in hours?", "expected_source": "quartz.md", "keywords": ["6"]}
+{"question": "What is the monthly fee per user on Quartz's team tier?", "expected_source": "quartz.md", "keywords": ["43"]}
+{"question": "What percentage of the time is Quartz promised to be reachable?", "expected_source": "quartz.md", "keywords": ["98"]}
+{"question": "After how many days does Ember purge its audit trail?", "expected_source": "ember.md", "keywords": ["258"]}
+{"question": "How many calls can a Ember key make each minute?", "expected_source": "ember.md", "keywords": ["114"]}
+{"question": "What is the turnaround for Ember's top-severity tickets, in hours?", "expected_source": "ember.md", "keywords": ["19"]}
+{"question": "What is the monthly fee per user on Ember's team tier?", "expected_source": "ember.md", "keywords": ["69"]}
+{"question": "What percentage of the time is Ember promised to be reachable?", "expected_source": "ember.md", "keywords": ["97"]}
+{"question": "After how many days does Lumen purge its audit trail?", "expected_source": "lumen.md", "keywords": ["52"]}
+{"question": "How many calls can a Lumen key make each minute?", "expected_source": "lumen.md", "keywords": ["752"]}
+{"question": "What is the turnaround for Lumen's top-severity tickets, in hours?", "expected_source": "lumen.md", "keywords": ["44"]}
+{"question": "What is the monthly fee per user on Lumen's team tier?", "expected_source": "lumen.md", "keywords": ["70"]}
+{"question": "What percentage of the time is Lumen promised to be reachable?", "expected_source": "lumen.md", "keywords": ["98"]}
+{"question": "After how many days does Tidal purge its audit trail?", "expected_source": "tidal.md", "keywords": ["73"]}
+{"question": "How many calls can a Tidal key make each minute?", "expected_source": "tidal.md", "keywords": ["468"]}
+{"question": "What is the turnaround for Tidal's top-severity tickets, in hours?", "expected_source": "tidal.md", "keywords": ["21"]}
+{"question": "What is the monthly fee per user on Tidal's team tier?", "expected_source": "tidal.md", "keywords": ["46"]}
+{"question": "What percentage of the time is Tidal promised to be reachable?", "expected_source": "tidal.md", "keywords": ["96"]}
+{"question": "After how many days does Cobalt purge its audit trail?", "expected_source": "cobalt.md", "keywords": ["359"]}
+{"question": "How many calls can a Cobalt key make each minute?", "expected_source": "cobalt.md", "keywords": ["771"]}
+{"question": "What is the turnaround for Cobalt's top-severity tickets, in hours?", "expected_source": "cobalt.md", "keywords": ["29"]}
+{"question": "What is the monthly fee per user on Cobalt's team tier?", "expected_source": "cobalt.md", "keywords": ["11"]}
+{"question": "What percentage of the time is Cobalt promised to be reachable?", "expected_source": "cobalt.md", "keywords": ["95"]}
+{"question": "After how many days does Zephyr purge its audit trail?", "expected_source": "zephyr.md", "keywords": ["300"]}
+{"question": "How many calls can a Zephyr key make each minute?", "expected_source": "zephyr.md", "keywords": ["228"]}
+{"question": "What is the turnaround for Zephyr's top-severity tickets, in hours?", "expected_source": "zephyr.md", "keywords": ["26"]}
+{"question": "What is the monthly fee per user on Zephyr's team tier?", "expected_source": "zephyr.md", "keywords": ["12"]}
+{"question": "What percentage of the time is Zephyr promised to be reachable?", "expected_source": "zephyr.md", "keywords": ["97"]}
+{"question": "After how many days does Marlin purge its audit trail?", "expected_source": "marlin.md", "keywords": ["268"]}
+{"question": "How many calls can a Marlin key make each minute?", "expected_source": "marlin.md", "keywords": ["124"]}
+{"question": "What is the turnaround for Marlin's top-severity tickets, in hours?", "expected_source": "marlin.md", "keywords": ["43"]}
+{"question": "What is the monthly fee per user on Marlin's team tier?", "expected_source": "marlin.md", "keywords": ["24"]}
+{"question": "What percentage of the time is Marlin promised to be reachable?", "expected_source": "marlin.md", "keywords": ["98"]}
+{"question": "After how many days does Sable purge its audit trail?", "expected_source": "sable.md", "keywords": ["215"]}
+{"question": "How many calls can a Sable key make each minute?", "expected_source": "sable.md", "keywords": ["357"]}
+{"question": "What is the turnaround for Sable's top-severity tickets, in hours?", "expected_source": "sable.md", "keywords": ["34"]}
+{"question": "What is the monthly fee per user on Sable's team tier?", "expected_source": "sable.md", "keywords": ["42"]}
+{"question": "What percentage of the time is Sable promised to be reachable?", "expected_source": "sable.md", "keywords": ["97"]}
+{"question": "After how many days does Pylon purge its audit trail?", "expected_source": "pylon.md", "keywords": ["197"]}
+{"question": "How many calls can a Pylon key make each minute?", "expected_source": "pylon.md", "keywords": ["482"]}
+{"question": "What is the turnaround for Pylon's top-severity tickets, in hours?", "expected_source": "pylon.md", "keywords": ["44"]}
+{"question": "What is the monthly fee per user on Pylon's team tier?", "expected_source": "pylon.md", "keywords": ["61"]}
+{"question": "What percentage of the time is Pylon promised to be reachable?", "expected_source": "pylon.md", "keywords": ["99"]}
+{"question": "After how many days does Fjord purge its audit trail?", "expected_source": "fjord.md", "keywords": ["216"]}
+{"question": "How many calls can a Fjord key make each minute?", "expected_source": "fjord.md", "keywords": ["891"]}
+{"question": "What is the turnaround for Fjord's top-severity tickets, in hours?", "expected_source": "fjord.md", "keywords": ["12"]}
+{"question": "What is the monthly fee per user on Fjord's team tier?", "expected_source": "fjord.md", "keywords": ["20"]}
+{"question": "What percentage of the time is Fjord promised to be reachable?", "expected_source": "fjord.md", "keywords": ["98"]}

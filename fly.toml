@@ -1,0 +1,32 @@
+# Fly.io: a persistent volume keeps every user's index, uploads, query logs and feedback across deploys/restarts.
+app = "docqa-CHANGE-ME"
+primary_region = "sin"          # pick the region closest to your users
+
+[build]
+
+[env]
+  DOCQA_EMBEDDER = "hashing"      # "voyage" (+ VOYAGE_API_KEY secret) for semantic dense retrieval
+  DOCQA_LLM = "extractive"        # "anthropic" once ANTHROPIC_API_KEY is a secret
+  DOCQA_RETRIEVAL = "hybrid"      # vector | bm25 | hybrid
+  DOCQA_RERANKER = "feature"      # none | feature | cross-encoder | llm
+  DOCQA_REWRITER = "rules"        # none | rules | llm   (llm needs DOCQA_LLM=anthropic)
+  DOCQA_JUDGE_RATE = "0.1"
+  DOCQA_RATE_PER_MIN = "30"
+  DOCQA_TRUST_PROXY = "fly"       # use Fly-Client-IP for failed-auth limiting (never set this when not behind Fly)
+  DOCQA_USER_QUOTA_MB = "50"
+
+[mounts]
+  source = "docqa_data"
+  destination = "/data"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[http_service.checks]]
+  path = "/healthz"
+  interval = "30s"
+  timeout = "3s"

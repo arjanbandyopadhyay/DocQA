@@ -1,0 +1,6 @@
+data
+*.db
+*.jsonl
+__pycache__
+bench/results
+tests

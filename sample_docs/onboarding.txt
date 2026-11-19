@@ -1,0 +1,7 @@
+Employee Onboarding Guide
+
+New hires receive their laptop on the first day. IT will provision accounts for email, chat, and the code repository before arrival.
+
+Each new hire is paired with an onboarding buddy for the first 60 days. The buddy meets weekly with the new hire to answer questions and review progress.
+
+Paid time off accrues at 1.5 days per month starting from the start date. Unused days up to 10 may be carried over to the next year.

@@ -1,0 +1,330 @@
+{
+ "ablation": {
+  "vector": {
+   "A": {
+    "recall": 0.773,
+    "mrr": 0.66,
+    "answer_recall": 0.773,
+    "cite_top1": 0.6,
+    "cite_precision": 0.387,
+    "abstain": 1,
+    "p50_ms": 1.1,
+    "n": 75
+   },
+   "B": {
+    "recall": 0.68,
+    "mrr": 0.558,
+    "answer_recall": 0.667,
+    "cite_top1": 0.493,
+    "cite_precision": 0.333,
+    "abstain": null,
+    "p50_ms": 1.12,
+    "n": 75
+   },
+   "C": {
+    "recall": 0.5,
+    "mrr": 0.261,
+    "answer_recall": 0.333,
+    "cite_top1": 0.2,
+    "cite_precision": 0.167,
+    "abstain": null,
+    "p50_ms": 1.13,
+    "n": 30
+   }
+  },
+  "bm25": {
+   "A": {
+    "recall": 1,
+    "mrr": 1.0,
+    "answer_recall": 1,
+    "cite_top1": 1,
+    "cite_precision": 0.8,
+    "abstain": 1,
+    "p50_ms": 0.43,
+    "n": 75
+   },
+   "B": {
+    "recall": 0.6,
+    "mrr": 0.566,
+    "answer_recall": 0.6,
+    "cite_top1": 0.547,
+    "cite_precision": 0.54,
+    "abstain": null,
+    "p50_ms": 0.38,
+    "n": 75
+   },
+   "C": {
+    "recall": 0.467,
+    "mrr": 0.264,
+    "answer_recall": 0.333,
+    "cite_top1": 0.1,
+    "cite_precision": 0.133,
+    "abstain": null,
+    "p50_ms": 0.96,
+    "n": 30
+   }
+  },
+  "hybrid (RRF)": {
+   "A": {
+    "recall": 0.933,
+    "mrr": 0.831,
+    "answer_recall": 0.933,
+    "cite_top1": 0.8,
+    "cite_precision": 0.467,
+    "abstain": 1,
+    "p50_ms": 1.13,
+    "n": 75
+   },
+   "B": {
+    "recall": 0.773,
+    "mrr": 0.664,
+    "answer_recall": 0.747,
+    "cite_top1": 0.667,
+    "cite_precision": 0.38,
+    "abstain": null,
+    "p50_ms": 1.1,
+    "n": 75
+   },
+   "C": {
+    "recall": 0.5,
+    "mrr": 0.267,
+    "answer_recall": 0.4,
+    "cite_top1": 0.167,
+    "cite_precision": 0.15,
+    "abstain": null,
+    "p50_ms": 1.0,
+    "n": 30
+   }
+  },
+  "hybrid + rerank": {
+   "A": {
+    "recall": 1,
+    "mrr": 1.0,
+    "answer_recall": 1,
+    "cite_top1": 1,
+    "cite_precision": 0.52,
+    "abstain": 1,
+    "p50_ms": 3.41,
+    "n": 75
+   },
+   "B": {
+    "recall": 0.813,
+    "mrr": 0.764,
+    "answer_recall": 0.787,
+    "cite_top1": 0.72,
+    "cite_precision": 0.413,
+    "abstain": null,
+    "p50_ms": 3.31,
+    "n": 75
+   },
+   "C": {
+    "recall": 0.533,
+    "mrr": 0.311,
+    "answer_recall": 0.333,
+    "cite_top1": 0.233,
+    "cite_precision": 0.15,
+    "abstain": null,
+    "p50_ms": 3.11,
+    "n": 30
+   }
+  },
+  "vector + rewrite": {
+   "A": {
+    "recall": 0.773,
+    "mrr": 0.651,
+    "answer_recall": 0.773,
+    "cite_top1": 0.587,
+    "cite_precision": 0.387,
+    "abstain": 1,
+    "p50_ms": 1.17,
+    "n": 75
+   },
+   "B": {
+    "recall": 0.653,
+    "mrr": 0.528,
+    "answer_recall": 0.64,
+    "cite_top1": 0.453,
+    "cite_precision": 0.313,
+    "abstain": null,
+    "p50_ms": 1.16,
+    "n": 75
+   },
+   "C": {
+    "recall": 0.8,
+    "mrr": 0.636,
+    "answer_recall": 0.8,
+    "cite_top1": 0.533,
+    "cite_precision": 0.483,
+    "abstain": null,
+    "p50_ms": 1.16,
+    "n": 30
+   }
+  },
+  "hybrid + rerank + rewrite": {
+   "A": {
+    "recall": 1,
+    "mrr": 1.0,
+    "answer_recall": 1,
+    "cite_top1": 1,
+    "cite_precision": 0.5,
+    "abstain": 1,
+    "p50_ms": 3.48,
+    "n": 75
+   },
+   "B": {
+    "recall": 0.813,
+    "mrr": 0.764,
+    "answer_recall": 0.787,
+    "cite_top1": 0.72,
+    "cite_precision": 0.413,
+    "abstain": null,
+    "p50_ms": 3.34,
+    "n": 75
+   },
+   "C": {
+    "recall": 1,
+    "mrr": 1.0,
+    "answer_recall": 1,
+    "cite_top1": 1,
+    "cite_precision": 0.65,
+    "abstain": null,
+    "p50_ms": 3.34,
+    "n": 30
+   }
+  }
+ },
+ "citations": {
+  "clean (extractive provenance) | raw": {
+   "A": {
+    "recall": 1,
+    "mrr": 1.0,
+    "answer_recall": 1,
+    "cite_top1": 1,
+    "cite_precision": 0.5,
+    "abstain": 1,
+    "p50_ms": 3.08,
+    "n": 75
+   },
+   "C": {
+    "recall": 1,
+    "mrr": 1.0,
+    "answer_recall": 1,
+    "cite_top1": 1,
+    "cite_precision": 0.65,
+    "abstain": null,
+    "p50_ms": 2.98,
+    "n": 30
+   }
+  },
+  "clean (extractive provenance) | ranked+repaired": {
+   "A": {
+    "recall": 1,
+    "mrr": 1.0,
+    "answer_recall": 1,
+    "cite_top1": 1,
+    "cite_precision": 0.5,
+    "abstain": 1,
+    "p50_ms": 3.52,
+    "n": 75
+   },
+   "C": {
+    "recall": 1,
+    "mrr": 1.0,
+    "answer_recall": 1,
+    "cite_top1": 1,
+    "cite_precision": 0.65,
+    "abstain": null,
+    "p50_ms": 3.39,
+    "n": 30
+   }
+  },
+  "sloppy: cite-all | raw": {
+   "A": {
+    "recall": 1,
+    "mrr": 1.0,
+    "answer_recall": 1,
+    "cite_top1": 1,
+    "cite_precision": 0.254,
+    "abstain": 1,
+    "p50_ms": 3.16,
+    "n": 75
+   },
+   "C": {
+    "recall": 1,
+    "mrr": 1.0,
+    "answer_recall": 1,
+    "cite_top1": 1,
+    "cite_precision": 0.258,
+    "abstain": null,
+    "p50_ms": 3.02,
+    "n": 30
+   }
+  },
+  "sloppy: cite-all | ranked+repaired": {
+   "A": {
+    "recall": 1,
+    "mrr": 1.0,
+    "answer_recall": 1,
+    "cite_top1": 1,
+    "cite_precision": 0.498,
+    "abstain": 1,
+    "p50_ms": 3.45,
+    "n": 75
+   },
+   "C": {
+    "recall": 1,
+    "mrr": 1.0,
+    "answer_recall": 1,
+    "cite_top1": 1,
+    "cite_precision": 0.5,
+    "abstain": null,
+    "p50_ms": 3.49,
+    "n": 30
+   }
+  },
+  "sloppy: off-by-one | raw": {
+   "A": {
+    "recall": 1,
+    "mrr": 1.0,
+    "answer_recall": 1,
+    "cite_top1": 0,
+    "cite_precision": 0.033,
+    "abstain": 1,
+    "p50_ms": 3.06,
+    "n": 75
+   },
+   "C": {
+    "recall": 1,
+    "mrr": 1.0,
+    "answer_recall": 1,
+    "cite_top1": 0,
+    "cite_precision": 0.067,
+    "abstain": null,
+    "p50_ms": 2.91,
+    "n": 30
+   }
+  },
+  "sloppy: off-by-one | ranked+repaired": {
+   "A": {
+    "recall": 1,
+    "mrr": 1.0,
+    "answer_recall": 1,
+    "cite_top1": 1,
+    "cite_precision": 0.5,
+    "abstain": 1,
+    "p50_ms": 3.22,
+    "n": 75
+   },
+   "C": {
+    "recall": 1,
+    "mrr": 1.0,
+    "answer_recall": 1,
+    "cite_top1": 1,
+    "cite_precision": 0.55,
+    "abstain": null,
+    "p50_ms": 3.35,
+    "n": 30
+   }
+  }
+ }
+}

@@ -1,0 +1,23 @@
+# runtime data: user indexes, uploads and query logs must never be committed
+/data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+docqa_queries.jsonl
+queries.jsonl
+
+# real-data eval scratch (your own corpus may be copyrighted; commit questions.jsonl if you want it reproducible)
+/corpus/
+/candidates.jsonl
+fly.toml.bak
+
+# python / tooling
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.env
+.env.*
+.DS_Store
